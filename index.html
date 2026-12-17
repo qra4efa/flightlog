@@ -73,6 +73,11 @@ input.warn-high:not(:focus){border-color:var(--orange)!important;}
 textarea{resize:vertical;min-height:58px;font-size:17px;}
 
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+/* v9.1 torcia */
+.torch-btn{width:100%;height:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg2,#1b1f27);color:#888;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.torch-btn svg{width:24px;height:24px;fill:currentColor;}
+.torch-btn.on{background:#ffd400;border-color:#ffe866;color:#222;box-shadow:0 0 14px 4px rgba(255,212,0,.7);}
+.torch-btn.na{opacity:.4;}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:end;}
 
 /* CARROZZELLA — compatta + data + ora sulla stessa riga */
@@ -496,7 +501,7 @@ input.fuel-tot.rabbocco:not(:focus){border-color:var(--red)!important;}
 
 <div class="app-headline" style="display:flex;align-items:center;justify-content:center;gap:8px;">
   <img src="data:image/jpeg;base64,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" alt="logo" style="width:26px;height:26px;border-radius:5px;object-fit:cover;flex-shrink:0;">
-  <span>Consumabili EFA — by skappa <span class="ver">9.0</span></span>
+  <span>Consumabili EFA — by skappa <span class="ver">9.1</span></span>
   <button class="settings-btn" id="settings-btn" onclick="showPage('settings')" aria-label="Impostazioni" title="Impostazioni">&#9881;</button>
 </div>
 
@@ -671,8 +676,8 @@ input.fuel-tot.rabbocco:not(:focus){border-color:var(--red)!important;}
           <input type="text" id="f-apu" onfocus="onFieldFocus('f-apu')" placeholder="0" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();doJump();}" oninput="this.value=this.value.replace(/[^0-9]/g,'');autoJump(this,4)">
         </div>
       </div>
-      <!-- LH Hip / RH Hip -->
-      <div class="row2">
+      <!-- LH Hip / RH Hip / Torcia (sotto APU) -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:6px;align-items:end">
         <div class="field" style="margin-bottom:0">
           <label>LH Hip</label>
           <input type="text" id="f-hip-lh" onfocus="onFieldFocus('f-hip-lh')" placeholder="00000" inputmode="numeric" maxlength="5" onkeydown="if(event.key==='Enter'){event.preventDefault();doJump();}" oninput="autoJump(this,5)">
@@ -680,6 +685,10 @@ input.fuel-tot.rabbocco:not(:focus){border-color:var(--red)!important;}
         <div class="field" style="margin-bottom:0">
           <label>RH Hip</label>
           <input type="text" id="f-hip-rh" onfocus="onFieldFocus('f-hip-rh')" placeholder="00000" inputmode="numeric" maxlength="5" onkeydown="if(event.key==='Enter'){event.preventDefault();doJump();}" oninput="autoJump(this,5)">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Torcia</label>
+          <button type="button" id="torch-btn" class="torch-btn" aria-label="Torcia" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="torchToggle()"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></button>
         </div>
       </div>
     </div>
@@ -1263,6 +1272,7 @@ function downloadBackup(){
     .catch(()=>{ window.open(location.href,'_blank'); });
 }
 function showPage(name){
+  if(name!=='form' && typeof torchOff==='function') torchOff();
   // Guida: apre file separato sul server, senza toccare DOM
   if(name==='guide'){
     location.href='https://qra4efa.github.io/flightlog/guida-shortcut.html';
@@ -2616,7 +2626,7 @@ function resetForm(){
 // ══════════════════════════════════════════
 //  APP CONSTANTS
 // ══════════════════════════════════════════
-const APP_VER = '9.0';
+const APP_VER = '9.1';
 const APP_BASE_URL= 'https://qra4efa.github.io/flightlog/';
 
 // ══════════════════════════════════════════
@@ -2762,6 +2772,7 @@ function noteAutosize(){
 })();
 
 function newForm(){
+  if(typeof torchOff==='function') torchOff();
   document.body.classList.remove('blink-off'); _refuelFlow=false;
   document.body.classList.remove('nav-hidden');
   _flowMode='new'; _vsTok++;     // scheda vuota: jump flow automatico attivo
@@ -2939,7 +2950,62 @@ function fbNew(){
   _vibSeq([p,70,p*2],[0,130]);
 }
 // Tasto Salva: stessi suoni, vibrazioni e pop-up del salvataggio a fine compilazione
+// ===== TORCIA (v9.1) =====
+// Accende il LED del flash tramite la fotocamera posteriore (constraint 'torch', Chrome Android).
+// Si spegne da sola: al salvataggio, nuova scheda, cambio pagina, app in background/chiusa, e dopo 30 s.
+const TORCH_MAX_MS=30000;
+const _torch={stream:null,track:null,on:false,tmr:null,busy:false};
+function _torchUI(){
+  const b=document.getElementById('torch-btn'); if(b) b.classList.toggle('on',_torch.on);
+}
+function _torchBeep(n){
+  if(!_fbCfg.beep) return;
+  if(n===2){ _tone(1760,0.06,0); _tone(1760,0.06,0.11); }
+  else     { _tone(700,0.06,0); _tone(700,0.06,0.11); _tone(700,0.06,0.22); }
+}
+async function torchOn(){
+  if(_torch.on||_torch.busy) return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ showToast('\u26a0 Torcia non disponibile su questo browser',2000); return; }
+  _torch.busy=true;
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const tr=st.getVideoTracks()[0];
+    const caps=(tr&&tr.getCapabilities)?tr.getCapabilities():{};
+    if(!caps.torch){
+      st.getTracks().forEach(t=>t.stop());
+      const b=document.getElementById('torch-btn'); if(b) b.classList.add('na');
+      showToast(_isIOS?'\u26a0 Torcia non supportata: usa il Centro di Controllo':'\u26a0 Torcia non supportata dal browser',2200);
+      return;
+    }
+    await tr.applyConstraints({advanced:[{torch:true}]});
+    _torch.stream=st; _torch.track=tr; _torch.on=true;
+    _torchUI(); _torchBeep(2);
+    if(_fbCfg.vib && !_isIOS && 'vibrate' in navigator){ try{ navigator.vibrate([40,80,40]); }catch(e){} }
+    clearTimeout(_torch.tmr); _torch.tmr=setTimeout(()=>torchOff(),TORCH_MAX_MS);
+    tr.addEventListener('ended',()=>torchOff(true));
+  }catch(e){
+    showToast('\u26a0 Permesso fotocamera negato o torcia occupata',2200);
+  }finally{ _torch.busy=false; }
+}
+function torchOff(silent,delay){
+  clearTimeout(_torch.tmr); _torch.tmr=null;
+  if(!_torch.on && !_torch.stream) return;
+  try{ if(_torch.track) _torch.track.applyConstraints({advanced:[{torch:false}]}).catch(()=>{}); }catch(e){}
+  try{ if(_torch.stream) _torch.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
+  const was=_torch.on;
+  _torch.stream=null; _torch.track=null; _torch.on=false;
+  _torchUI();
+  if(was && !silent){
+    setTimeout(()=>_torchBeep(3),delay||0);
+    if(_fbCfg.vib && !_isIOS && 'vibrate' in navigator){ try{ navigator.vibrate([40,70,40,70,40]); }catch(e){} }
+  }
+}
+function torchToggle(){ if(_torch.on) torchOff(); else torchOn(); }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) torchOff(true); });
+window.addEventListener('pagehide',()=>torchOff(true));
+
 function saveWithFeedback(){
+  torchOff(false,750);   // triplo beep dopo il jingle di salvataggio
   if(silentSave()===false){ showToast('\u26a0 Mancano carrozzella o tipo ispezione',1800); return false; }
   showToast('\u2705 Consumabili salvati',1200);
   fbDone();
